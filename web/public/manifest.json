@@ -1,7 +1,7 @@
 {
   "name": "SanghaFlow — Odisha SHG Cooperative Planner",
   "short_name": "SanghaFlow",
-  "description": "Offline-first cooperative raw-material pooling, margin guard, and mandi price intelligence for Odisha Women SHGs.",
+  "description": "Built by Team ALDRO — Offline-first cooperative raw-material pooling, margin guard, and mandi price intelligence for Odisha Women SHGs.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F5F2EB",

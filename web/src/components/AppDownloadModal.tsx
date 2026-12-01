@@ -109,6 +109,13 @@ export function AppDownloadModal({
             </button>
           </div>
         </div>
+
+        <div className="mt-4 flex items-center justify-center gap-2 border-t border-[#EAE4D7] pt-3 text-xs font-bold text-stone-600">
+          <span>Built by</span>
+          <span className="font-black tracking-wide text-stone-900">TEAM ALDRO</span>
+          <span>•</span>
+          <span>ICDCIT 2027</span>
+        </div>
       </div>
     </div>
   );

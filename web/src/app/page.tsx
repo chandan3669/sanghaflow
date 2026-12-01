@@ -1,6 +1,8 @@
 "use client";
 
 import { Capacitor } from "@capacitor/core";
+import { ExternalLink } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AppDownloadModal } from "@/components/AppDownloadModal";
 import { BottomNav, type ActiveTab } from "@/components/BottomNav";
@@ -14,7 +16,7 @@ import {
   fetchSHGs,
   syncBatch,
 } from "@/lib/api";
-import type { Lang } from "@/lib/i18n";
+import { UI_TEXT, type Lang } from "@/lib/i18n";
 import {
   cacheCatalog,
   enqueueOfflinePlan,
@@ -272,6 +274,48 @@ export default function HomePage() {
             effectiveOnline={effectiveOnline}
           />
         )}
+
+        {/* Team ALDRO Brand Footer Card */}
+        <footer className="mt-8 rounded-2xl border border-[#E5DFD3] bg-[#FFFDF8] p-4 shadow-sm sm:p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/team-aldro-logo.jpg"
+                alt="Team ALDRO Logo"
+                width={56}
+                height={56}
+                className="h-14 w-14 shrink-0 rounded-xl border border-[#E5DFD3] object-cover shadow-xs"
+              />
+              <div>
+                <div className="text-sm font-black tracking-wider text-stone-900">
+                  {UI_TEXT[lang].aldroTitle}
+                </div>
+                <div className="text-xs font-bold text-emerald-800">
+                  {UI_TEXT[lang].aldroPillars}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-900">
+                {UI_TEXT[lang].aldroBadge}
+              </span>
+              <a
+                href="https://github.com/chandan3669/sanghaflow"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#D6CFC2] bg-stone-100 px-3 py-1 text-[11px] font-extrabold text-stone-800 hover:bg-stone-200"
+              >
+                <ExternalLink className="h-3 w-3" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs font-medium leading-relaxed text-stone-600">
+            {UI_TEXT[lang].aldroIntro}
+          </p>
+        </footer>
       </main>
 
       <div className="md:hidden">

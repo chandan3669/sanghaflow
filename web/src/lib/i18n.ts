@@ -76,6 +76,13 @@ export const UI_TEXT = {
     apkDownloadBtn: "Download APK (Android)",
     apkViewGithub: "View on GitHub",
     apkCloseBtn: "Continue in Browser",
+
+    // Team ALDRO Brand Footer
+    aldroTitle: "TEAM ALDRO",
+    aldroPillars: "Algorithm • Logic • Data • Response • Optimization",
+    aldroIntro:
+      "Engineering explainable AI and offline-first systems for real-world impact. SanghaFlow empowers Odisha's women SHGs with predictive mandi intelligence and cooperative bulk pooling.",
+    aldroBadge: "ICDCIT 2027 • Track 2: Smart Rural Economy",
   },
   or: {
     appName: "ସଂଘଫ୍ଲୋ (SanghaFlow)",
@@ -152,5 +159,12 @@ export const UI_TEXT = {
     apkDownloadBtn: "APK ଡାଉନଲୋଡ୍ କରନ୍ତୁ (Android)",
     apkViewGithub: "GitHub ରେ ଦେଖନ୍ତୁ",
     apkCloseBtn: "ବ୍ରାଉଜରରେ ଜାରି ରଖନ୍ତୁ",
+
+    // Team ALDRO Brand Footer
+    aldroTitle: "ଟିମ୍ ALDRO (Team ALDRO)",
+    aldroPillars: "Algorithm • Logic • Data • Response • Optimization",
+    aldroIntro:
+      "ବାସ୍ତବ ପ୍ରଭାବ ପାଇଁ ସରଳ AI ଏବଂ ଅଫଲାଇନ୍ ସିଷ୍ଟମ୍। ସଂଘଫ୍ଲୋ ଓଡ଼ିଶାର ମହିଳା SHG ମାନଙ୍କୁ ମଣ୍ଡି ଦର ସୂଚନା ଏବଂ ମିଳିତ କ୍ରୟ ଶକ୍ତି ପ୍ରଦାନ କରେ।",
+    aldroBadge: "ICDCIT 2027 • Track 2: Smart Rural Economy",
   },
 } as const;

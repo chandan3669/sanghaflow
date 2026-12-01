@@ -13,9 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SanghaFlow — Odisha SHG Cooperative Planner",
+  title: "SanghaFlow — Odisha SHG Cooperative Planner | Team ALDRO",
+  authors: [{ name: "Team ALDRO" }],
   description:
-    "Offline-first cooperative raw-material pooling, margin guard, and mandi price intelligence for Odisha Women SHGs.",
+    "SanghaFlow by Team ALDRO (Algorithm • Logic • Data • Response • Optimization) — Offline-first AI & cooperative supply-chain platform for Odisha women SHGs.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icon.svg",

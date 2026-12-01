@@ -1,8 +1,23 @@
-# SanghaFlow — Offline-First, Explainable AI & Cooperative Supply-Chain Engine for Rural Women SHGs
-
-> **Built for 4th Hackathon - 2027 (KIIT / ICDCIT 2027) — Track 2: Smart Rural Economy**
+<div align="center">
+  <img src="docs/team-aldro-logo.jpg" alt="Team ALDRO Logo" width="220" />
+  <h1>SanghaFlow — Offline-First, Explainable AI & Cooperative Supply-Chain Engine for Rural Women SHGs</h1>
+  <p><strong>Built by Team ALDRO (Algorithm • Logic • Data • Response • Optimization)</strong></p>
+  <p><em>4th Hackathon - 2027 (KIIT / ICDCIT 2027) — Track 2: Smart Rural Economy</em></p>
+</div>
 
 SanghaFlow empowers rural Odisha Women Self-Help Groups (SHGs) and Cluster Level Federations (CLFs) to pool weekly raw-material demand, unlock wholesale Minimum Order Quantities (MOQs), protect product profit margins, and act on plain-language mandi price forecasts in both **English** and **ଓଡ଼ିଆ (Odia)** — even on intermittent rural connectivity.
+
+---
+
+## About Team ALDRO
+
+**Team ALDRO** is a focused AI and systems engineering team building explainable, offline-first software for real-world rural impact at **ICDCIT 2027**:
+
+- **A – Algorithm:** LightGBM & exact Tree SHAP explainable price forecasting
+- **L – Logic:** Auto-BOM decomposition, MOQ unlocking & Margin Guard
+- **D – Data:** Pan-India Agmarknet + Odisha SHG cluster intelligence
+- **R – Response:** Offline-first IndexedDB queueing & bilingual EN/Odia alerts (2G/3G/4G/5G)
+- **O – Optimization:** Cooperative wholesale pooling that maximizes SHG net profit
 
 ---
 
