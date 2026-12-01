@@ -1,0 +1,190 @@
+{
+  "hubs": {
+    "Rice": [
+      {
+        "rank": 1,
+        "district": "Sambalpur",
+        "avg_production_1000_tons": 783.601,
+        "avg_yield_kg_per_ha": 1450.59,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 2,
+        "district": "Cuttack",
+        "avg_production_1000_tons": 690.177,
+        "avg_yield_kg_per_ha": 1292.659,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 3,
+        "district": "Balasore",
+        "avg_production_1000_tons": 519.846,
+        "avg_yield_kg_per_ha": 1285.578,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 4,
+        "district": "Koraput",
+        "avg_production_1000_tons": 519.286,
+        "avg_yield_kg_per_ha": 1246.263,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 5,
+        "district": "Puri",
+        "avg_production_1000_tons": 491.117,
+        "avg_yield_kg_per_ha": 1304.602,
+        "basis": "ICRISAT historical production"
+      }
+    ],
+    "Wheat": [
+      {
+        "rank": 1,
+        "district": "Sambalpur",
+        "avg_production_1000_tons": 8.536,
+        "avg_yield_kg_per_ha": 1691.395,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 2,
+        "district": "Sundargarh",
+        "avg_production_1000_tons": 6.588,
+        "avg_yield_kg_per_ha": 1740.249,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 3,
+        "district": "Bolangir",
+        "avg_production_1000_tons": 6.15,
+        "avg_yield_kg_per_ha": 1463.915,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 4,
+        "district": "Cuttack",
+        "avg_production_1000_tons": 6.127,
+        "avg_yield_kg_per_ha": 1651.345,
+        "basis": "ICRISAT historical production"
+      },
+      {
+        "rank": 5,
+        "district": "Balasore",
+        "avg_production_1000_tons": 4.235,
+        "avg_yield_kg_per_ha": 1651.515,
+        "basis": "ICRISAT historical production"
+      }
+    ],
+    "Potato": [
+      {
+        "rank": 1,
+        "district": "Bargarh",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 2,
+        "district": "Ganjam",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 3,
+        "district": "Nuapada",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 4,
+        "district": "Dhenkanal",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 5,
+        "district": "Jharsuguda",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      }
+    ],
+    "Onion": [
+      {
+        "rank": 1,
+        "district": "Bargarh",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 2,
+        "district": "Bhadrak",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 3,
+        "district": "Dhenkanal",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 4,
+        "district": "Jharsuguda",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 5,
+        "district": "Ganjam",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      }
+    ],
+    "Tomato": [
+      {
+        "rank": 1,
+        "district": "Bargarh",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 2,
+        "district": "Bhadrak",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 3,
+        "district": "Khurda",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 4,
+        "district": "Angul",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      },
+      {
+        "rank": 5,
+        "district": "Ganjam",
+        "avg_production_1000_tons": null,
+        "avg_yield_kg_per_ha": null,
+        "basis": "mandi reporting activity (no ICRISAT record for this crop)"
+      }
+    ]
+  },
+  "note": "Ranked by historical ICRISAT production where available."
+}

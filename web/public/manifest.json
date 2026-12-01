@@ -1,0 +1,18 @@
+{
+  "name": "SanghaFlow — Odisha SHG Cooperative Planner",
+  "short_name": "SanghaFlow",
+  "description": "Offline-first cooperative raw-material pooling, margin guard, and mandi price intelligence for Odisha Women SHGs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EB",
+  "theme_color": "#166534",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
