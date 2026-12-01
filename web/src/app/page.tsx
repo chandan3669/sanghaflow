@@ -1,6 +1,8 @@
 "use client";
 
+import { Capacitor } from "@capacitor/core";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AppDownloadModal } from "@/components/AppDownloadModal";
 import { BottomNav, type ActiveTab } from "@/components/BottomNav";
 import { BulkPoolView } from "@/components/BulkPoolView";
 import { MandiForecastView } from "@/components/MandiForecastView";
@@ -63,9 +65,27 @@ export default function HomePage() {
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [poolRefreshTrigger, setPoolRefreshTrigger] = useState<number>(0);
   const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [isAppModalOpen, setIsAppModalOpen] = useState<boolean>(false);
 
   const effectiveOnline = isOnline && !simulateOffline;
   const syncingRef = useRef(false);
+
+  // Show Android App download modal on first web visit (never inside native Android app)
+  useEffect(() => {
+    if (typeof window === "undefined" || Capacitor.isNativePlatform()) return;
+    const dismissed = window.localStorage.getItem("sanghaflow_apk_modal_dismissed");
+    if (!dismissed) {
+      const timer = setTimeout(() => setIsAppModalOpen(true), 400);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleCloseAppModal = useCallback(() => {
+    setIsAppModalOpen(false);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("sanghaflow_apk_modal_dismissed", "1");
+    }
+  }, []);
 
   // Load pending offline plans from IndexedDB
   const refreshPendingQueue = useCallback(async () => {
@@ -200,6 +220,7 @@ export default function HomePage() {
         isOnline={isOnline}
         simulateOffline={simulateOffline}
         onToggleSimulateOffline={() => setSimulateOffline((prev) => !prev)}
+        onOpenGetApp={() => setIsAppModalOpen(true)}
       />
 
       <div className="hidden md:block">
@@ -261,6 +282,12 @@ export default function HomePage() {
           pendingCount={pendingPlans.length}
         />
       </div>
+
+      <AppDownloadModal
+        lang={lang}
+        isOpen={isAppModalOpen}
+        onClose={handleCloseAppModal}
+      />
     </div>
   );
 }

@@ -6,6 +6,19 @@ SanghaFlow empowers rural Odisha Women Self-Help Groups (SHGs) and Cluster Level
 
 ---
 
+## Download Android App (Offline + 2G/3G/4G/5G)
+
+*Runs locally on Android phones — built for rural Odisha SHGs to work seamlessly Offline and on 2G/3G, 4G, or 5G networks.*
+
+- **Direct Android APK Download:** [Download SanghaFlow.apk](https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk)
+- **Live Web PWA:** [https://sanghaflow.vercel.app](https://sanghaflow.vercel.app)
+
+Scan with your phone camera to download & install the Android APK directly:
+
+![Scan to Download SanghaFlow Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk)
+
+---
+
 ## Architecture
 
 1. **`backend/` — FastAPI + SQLAlchemy 2.0 + LightGBM + Tree SHAP**

@@ -1,6 +1,7 @@
 "use client";
 
-import { Languages, Sprout, Wifi, WifiOff } from "lucide-react";
+import { Capacitor } from "@capacitor/core";
+import { Languages, Smartphone, Sprout, Wifi, WifiOff } from "lucide-react";
 import { UI_TEXT, type Lang } from "@/lib/i18n";
 
 interface TopBarProps {
@@ -9,6 +10,7 @@ interface TopBarProps {
   isOnline: boolean;
   simulateOffline: boolean;
   onToggleSimulateOffline: () => void;
+  onOpenGetApp: () => void;
 }
 
 export function TopBar({
@@ -17,9 +19,11 @@ export function TopBar({
   isOnline,
   simulateOffline,
   onToggleSimulateOffline,
+  onOpenGetApp,
 }: TopBarProps) {
   const t = UI_TEXT[lang];
   const effectiveOnline = isOnline && !simulateOffline;
+  const isNative = typeof window !== "undefined" && Capacitor.isNativePlatform();
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5DFD3] bg-[#FFFDF8]/95 backdrop-blur-sm">
@@ -71,6 +75,17 @@ export function TopBar({
             </span>
             <span className="sm:hidden">{simulateOffline ? "Sim: OFF" : "Sim Offline"}</span>
           </button>
+
+          {!isNative && (
+            <button
+              type="button"
+              onClick={onOpenGetApp}
+              className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-emerald-700 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-950 transition hover:bg-emerald-100 active:scale-[0.98]"
+            >
+              <Smartphone className="h-4 w-4 text-emerald-800" />
+              <span>{t.getApp}</span>
+            </button>
+          )}
 
           <button
             type="button"

@@ -9,6 +9,9 @@ on:
       - "web/**"
       - ".github/workflows/build-android-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
@@ -53,9 +56,20 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Copy APK for GitHub Release
+        run: cp web/android/app/build/outputs/apk/debug/app-debug.apk SanghaFlow.apk
+
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: SanghaFlow-Android-APK
           path: web/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish Public APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: SanghaFlow Android App (APK)
+          files: SanghaFlow.apk
+          make_latest: true

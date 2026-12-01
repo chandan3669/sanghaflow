@@ -67,6 +67,15 @@ export const UI_TEXT = {
     englishCardTitle: "English Explanation",
     hubsTitle: "Top Odisha Sourcing Hubs",
     loadingForecast: "Checking mandi forecast...",
+
+    // Android APK Modal
+    getApp: "Get App",
+    apkModalTitle: "Download SanghaFlow Android App",
+    apkModalSubtext: "Run locally on your phone — works Offline, on 2G/3G, 4G & even 5G.",
+    apkScanHint: "Scan with your phone camera to install",
+    apkDownloadBtn: "Download APK (Android)",
+    apkViewGithub: "View on GitHub",
+    apkCloseBtn: "Continue in Browser",
   },
   or: {
     appName: "ସଂଘଫ୍ଲୋ (SanghaFlow)",
@@ -134,5 +143,14 @@ export const UI_TEXT = {
     englishCardTitle: "English Explanation",
     hubsTitle: "ଓଡ଼ିଶାର ପ୍ରମୁଖ କ୍ରୟ କେନ୍ଦ୍ର",
     loadingForecast: "ମଣ୍ଡି ଦର ଯାଞ୍ଚ ହେଉଛି...",
+
+    // Android APK Modal
+    getApp: "ଆପ୍ ନିଅନ୍ତୁ",
+    apkModalTitle: "ସଂଘଫ୍ଲୋ ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    apkModalSubtext: "ଫୋନରେ ଲୋକାଲି ଚଳାନ୍ତୁ — ଅଫଲାଇନ୍, 2G/3G, 4G ଏବଂ 5G ରେ ମଧ୍ୟ କାମ କରେ।",
+    apkScanHint: "ଫୋନ୍ କ୍ୟାମେରାରେ ସ୍କାନ୍ କରି ଇନଷ୍ଟଲ୍ କରନ୍ତୁ",
+    apkDownloadBtn: "APK ଡାଉନଲୋଡ୍ କରନ୍ତୁ (Android)",
+    apkViewGithub: "GitHub ରେ ଦେଖନ୍ତୁ",
+    apkCloseBtn: "ବ୍ରାଉଜରରେ ଜାରି ରଖନ୍ତୁ",
   },
 } as const;
