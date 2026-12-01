@@ -14,6 +14,7 @@ venv/
 web/node_modules/
 web/.next/
 web/out/
+web/android/
 web/.env.local
 !web/.env.example
 web/*.tsbuildinfo
