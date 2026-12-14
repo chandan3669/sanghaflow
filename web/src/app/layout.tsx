@@ -1,31 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, JetBrains_Mono, Open_Sans } from "next/font/google";
+import { AuthProvider } from "@/lib/auth";
+import { LanguageProvider } from "@/lib/LanguageContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-serif-editorial",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-telemetry",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "SanghaFlow — Odisha SHG Cooperative Planner | Team ALDRO",
+  title: "SanghaFlow | AI Supply-Chain for Odisha SHGs",
   authors: [{ name: "Team ALDRO" }],
   description:
-    "SanghaFlow by Team ALDRO (Algorithm • Logic • Data • Response • Optimization) — Offline-first AI & cooperative supply-chain platform for Odisha women SHGs.",
+    "SanghaFlow by Team ALDRO (Algorithm • Logic • Data • Response • Optimization) — Offline-first explainable AI & cooperative bulk buying for Odisha women SHGs.",
   manifest: "/manifest.json",
-  icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
-  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#166534",
+  themeColor: "#903000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -39,10 +46,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${openSans.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F5F2EB] text-[#1C1917]">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#fffdee] text-[#1c1d1f]">
+        <LanguageProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

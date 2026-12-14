@@ -1,9 +1,15 @@
 "use client";
 
-import { ClipboardList, Layers, TrendingUp } from "lucide-react";
+import {
+  CalendarHeart,
+  ClipboardList,
+  Landmark,
+  TrendingUp,
+  Truck,
+} from "lucide-react";
 import { UI_TEXT, type Lang } from "@/lib/i18n";
 
-export type ActiveTab = "plan" | "pools" | "mandi";
+export type ActiveTab = "plan" | "mandi" | "schemes" | "transport" | "melas";
 
 interface BottomNavProps {
   activeTab: ActiveTab;
@@ -20,18 +26,30 @@ export function BottomNav({
 }: BottomNavProps) {
   const t = UI_TEXT[lang];
 
-  const items: { id: ActiveTab; label: string; icon: typeof ClipboardList; badge?: number }[] = [
-    { id: "plan", label: t.tabPlan, icon: ClipboardList, badge: pendingCount > 0 ? pendingCount : undefined },
-    { id: "pools", label: t.tabPools, icon: Layers },
+  const items: {
+    id: ActiveTab;
+    label: string;
+    icon: typeof ClipboardList;
+    badge?: number;
+  }[] = [
+    {
+      id: "plan",
+      label: t.tabPlan,
+      icon: ClipboardList,
+      badge: pendingCount > 0 ? pendingCount : undefined,
+    },
     { id: "mandi", label: t.tabMandi, icon: TrendingUp },
+    { id: "schemes", label: t.tabSchemes, icon: Landmark },
+    { id: "transport", label: t.tabTransport, icon: Truck },
+    { id: "melas", label: t.tabMelas, icon: CalendarHeart },
   ];
 
   return (
     <nav
       aria-label="Primary Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#E5DFD3] bg-[#FFFDF8] shadow-[0_-4px_20px_rgba(28,25,23,0.08)] md:static md:border-b md:border-t-0 md:bg-transparent md:shadow-none"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e7e2d0] bg-[#FFFDEE]/95 backdrop-blur-sm shadow-[0_-8px_24px_-12px_rgba(28,29,31,0.12)]"
     >
-      <div className="mx-auto grid max-w-4xl grid-cols-3 gap-1.5 px-2 py-2 md:px-4 md:py-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-5 gap-1 px-1.5 py-2">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -40,16 +58,22 @@ export function BottomNav({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-bold transition active:scale-[0.98] md:flex-row md:gap-2 md:text-sm ${
+              className={`relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[6px] px-1 py-1.5 text-[10px] font-bold leading-snug transition active:scale-[0.98] ${
                 isActive
-                  ? "bg-emerald-800 text-white shadow-sm"
-                  : "bg-stone-100 text-stone-800 hover:bg-stone-200"
+                  ? "bg-[#993300] text-white shadow-sm"
+                  : "border border-[#e7e2d0] bg-white text-[#444b4d] hover:border-[#993300] hover:text-[#993300]"
               }`}
             >
-              <Icon className="h-5 w-5 shrink-0" />
-              <span className="truncate">{item.label}</span>
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="line-clamp-1 text-center">{item.label}</span>
               {item.badge !== undefined && (
-                <span className="absolute right-2 top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-stone-950 md:static">
+                <span
+                  className={`absolute right-1 top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-extrabold ${
+                    isActive
+                      ? "bg-white text-[#993300]"
+                      : "bg-[#059669] text-white"
+                  }`}
+                >
                   {item.badge}
                 </span>
               )}

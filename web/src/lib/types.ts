@@ -49,6 +49,7 @@ export interface PendingOfflinePlan extends ProductionPlanCreate {
   product_name: string;
   status: "PENDING_SYNC";
   created_at: string;
+  user_scope?: string;
 }
 
 export interface BOMDecompositionLine {

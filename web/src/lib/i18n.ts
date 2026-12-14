@@ -1,4 +1,4 @@
-export type Lang = "en" | "or";
+export type Lang = "en" | "or" | "hi";
 
 export const UI_TEXT = {
   en: {
@@ -10,7 +10,12 @@ export const UI_TEXT = {
     simulatingOffline: "Offline Mode On",
     tabPlan: "Plan & Margin",
     tabPools: "Bulk Pools",
+    tabPlanAndPools: "Plan & Bulk Pool",
     tabMandi: "Mandi AI",
+    tabSchemes: "Govt Schemes",
+    tabTransport: "Transport",
+    tabMelas: "Melas",
+    tabMelasFull: "Melas & Showcases",
 
     // SHG Planner
     planHeading: "Weekly Production Plan",
@@ -93,7 +98,12 @@ export const UI_TEXT = {
     simulatingOffline: "ଅଫଲାଇନ୍ ମୋଡ୍ ଚାଲୁ",
     tabPlan: "ଯୋଜନା ଓ ଲାଭ",
     tabPools: "ମିଳିତ ପୁଲ୍",
+    tabPlanAndPools: "ପ୍ରଡକ୍ସନ୍ ପ୍ଲାନ୍ ଓ ବଲ୍କ ପୁଲ୍",
     tabMandi: "ମଣ୍ଡି ସୂଚନା",
+    tabSchemes: "ସରକାରୀ ଯୋଜନା",
+    tabTransport: "ପରିବହନ",
+    tabMelas: "ମେଳା",
+    tabMelasFull: "ମେଳା ଓ ପ୍ରଦର୍ଶନୀ",
 
     // SHG Planner
     planHeading: "ସାପ୍ତାହିକ ଉତ୍ପାଦନ ଯୋଜନା",
@@ -167,4 +177,198 @@ export const UI_TEXT = {
       "ବାସ୍ତବ ପ୍ରଭାବ ପାଇଁ ସରଳ AI ଏବଂ ଅଫଲାଇନ୍ ସିଷ୍ଟମ୍। ସଂଘଫ୍ଲୋ ଓଡ଼ିଶାର ମହିଳା SHG ମାନଙ୍କୁ ମଣ୍ଡି ଦର ସୂଚନା ଏବଂ ମିଳିତ କ୍ରୟ ଶକ୍ତି ପ୍ରଦାନ କରେ।",
     aldroBadge: "ICDCIT 2027 • Track 2: Smart Rural Economy",
   },
+  hi: {
+    appName: "संघफ़्लो (SanghaFlow)",
+    appSubtitle: "ओडिशा SHG सहकारी उत्पादन योजना",
+    online: "ऑनलाइन",
+    offline: "ऑफ़लाइन",
+    simulateOffline: "ऑफ़लाइन मोड जाँचें",
+    simulatingOffline: "ऑफ़लाइन मोड चालू",
+    tabPlan: "योजना और लाभ",
+    tabPools: "बल्क पूल",
+    tabPlanAndPools: "उत्पादन और बल्क पूल",
+    tabMandi: "मंडी AI",
+    tabSchemes: "सरकारी योजनाएँ",
+    tabTransport: "परिवहन",
+    tabMelas: "मेला",
+    tabMelasFull: "मेला और प्रदर्शनी",
+
+    // SHG Planner
+    planHeading: "साप्ताहिक उत्पादन योजना",
+    planSubheading: "अपना SHG, उत्पाद और मात्रा चुनें, लाभ जाँचें और क्लस्टर बल्क पूल में जुड़ें।",
+    selectShg: "अपना SHG चुनें",
+    selectProduct: "बनाने के लिए उत्पाद चुनें",
+    targetQty: "उत्पादन मात्रा (किलो)",
+    targetWeek: "उत्पादन सप्ताह",
+    submitPlan: "सेव करें और बल्क पूल में जुड़ें",
+    saveOffline: "ऑफ़लाइन सेव करें",
+    submitting: "सेव हो रहा है...",
+    marginGuardTitle: "मार्जिन गार्ड (लाभ सुरक्षा)",
+    marginHealthy: "अच्छा मुनाफ़ा",
+    marginTight: "मध्यम मुनाफ़ा",
+    marginLow: "कम मुनाफ़ा चेतावनी",
+    estProfit: "अनुमानित शुद्ध लाभ",
+    netMargin: "शुद्ध मार्जिन",
+    wholesaleUplift: "बल्क पूल से अतिरिक्त लाभ",
+    useWholesaleToggle: "बल्क पूल थोक दर देखें",
+    bomTitle: "आवश्यक कच्चा माल (Auto-BOM)",
+    bomSubtitle: "सामान्य तैयारी नुकसान सहित",
+    offlineQueueTitle: "ऑफ़लाइन सिंक कतार",
+    pendingSyncCount: "योजनाएँ सिंक के लिए प्रतीक्षारत",
+    syncNow: "अभी सिंक करें",
+    syncing: "सिंक हो रहा है...",
+    noPending: "सभी योजनाएँ सेव और सिंक हो चुकी हैं।",
+
+    // Bulk Pools
+    poolsHeading: "CLF क्लस्टर बल्क पूल",
+    poolsSubheading: "सभी SHG की संयुक्त माँग से थोक मंडी दर मिलती है।",
+    filterCluster: "क्लस्टर ब्लॉक",
+    allClusters: "सभी",
+    totalSavings: "कुल बचत",
+    retailVsPool: "खुदरा बनाम पूल लागत",
+    unlockedPools: "MOQ पूर्ण",
+    nearMoqPools: "MOQ के करीब (≥75%)",
+    moqUnlockedBadge: "MOQ पूर्ण",
+    nearMoqBadge: "करीब है",
+    collectingBadge: "संग्रह जारी",
+    shgsJoined: "SHG जुड़े हैं",
+    savingsLabel: "बचत",
+    potentialSavingsLabel: "MOQ होने पर बचत",
+
+    // Mandi AI
+    mandiHeading: "मंडी भाव अलर्ट और स्रोत",
+    mandiSubheading: "AI मूल्य पूर्वानुमान, सरल कारण और प्रमुख ओडिशा खरीद केंद्र।",
+    stateLabel: "राज्य",
+    districtLabel: "ज़िला",
+    commodityLabel: "सामग्री",
+    currentPrice: "वर्तमान मंडी भाव",
+    predictedPrice: "अगले सप्ताह का अनुमान",
+    whyTitle: "भाव बदलने के मुख्य कारण (AI)",
+    odiaCardTitle: "ओडिया सलाह (ଓଡ଼ିଆ)",
+    englishCardTitle: "हिन्दी / अंग्रेज़ी विवरण",
+    hubsTitle: "प्रमुख ओडिशा खरीद केंद्र",
+    loadingForecast: "मंडी भाव जाँच रहे हैं...",
+
+    // Android APK Modal
+    getApp: "ऐप लें",
+    apkModalTitle: "संघफ़्लो एंड्रॉइड ऐप डाउनलोड करें",
+    apkModalSubtext: "फ़ोन में लोकल चलाएँ — ऑफ़लाइन, 2G/3G, 4G और 5G पर भी काम करता है।",
+    apkScanHint: "इंस्टॉल करने के लिए फ़ोन कैमरे से स्कैन करें",
+    apkDownloadBtn: "APK डाउनलोड करें (Android)",
+    apkViewGithub: "GitHub पर देखें",
+    apkCloseBtn: "ब्राउज़र में जारी रखें",
+
+    // Team ALDRO Brand Footer
+    aldroTitle: "टीम ALDRO (Team ALDRO)",
+    aldroPillars: "Algorithm • Logic • Data • Response • Optimization",
+    aldroIntro:
+      "ज़मीनी बदलाव के लिए सरल AI और ऑफ़लाइन-प्रथम सिस्टम। संघफ़्लो ओडिशा की महिला SHG को मंडी भाव की जानकारी और सामूहिक खरीद शक्ति देता है।",
+    aldroBadge: "ICDCIT 2027 • Track 2: Smart Rural Economy",
+  },
 } as const;
+
+export function translateDistrict(district: string, lang: Lang): string {
+  if (lang === "en") return district;
+  if (lang === "hi") {
+    const hiMap: Record<string, string> = {
+      All: "सभी",
+      "All Odisha CLFs": "सभी ओडिशा CLF",
+      Khordha: "खोर्धा",
+      Cuttack: "कटक",
+      Puri: "पुरी",
+      Pipili: "पिपिली",
+      Balasore: "बालेश्वर",
+      Sambalpur: "संबलपुर",
+      Ganjam: "गंजाम",
+      Mayurbhanj: "मयूरभंज",
+      Bhubaneswar: "भुवनेश्वर",
+      Odisha: "ओडिशा",
+    };
+    return hiMap[district] ?? district;
+  }
+  const map: Record<string, string> = {
+    All: "ସବୁ",
+    "All Odisha CLFs": "ସମସ୍ତ ଓଡ଼ିଶା CLF",
+    Khordha: "ଖୋର୍ଦ୍ଧା",
+    Cuttack: "କଟକ",
+    Puri: "ପୁରୀ",
+    Pipili: "ପିପିଲି",
+    Balasore: "ବାଲେଶ୍ୱର",
+    Sambalpur: "ସମ୍ବଲପୁର",
+    Ganjam: "ଗଞ୍ଜାମ",
+    Mayurbhanj: "ମୟୂରଭଞ୍ଜ",
+    Bhubaneswar: "ଭୁବନେଶ୍ୱର",
+    Odisha: "ଓଡ଼ିଶା",
+  };
+  return map[district] ?? district;
+}
+
+export function translateVehicleType(vehicleType: string, lang: Lang): string {
+  if (lang === "en") return vehicleType;
+  if (lang === "hi") {
+    const hiMap: Record<string, string> = {
+      "Mini Truck (Tata Ace)": "मिनी ट्रक (Tata Ace)",
+      "Pickup Van": "पिकअप वैन",
+      "3-Wheeler Cargo Auto": "3-पहिया कार्गो ऑटो",
+      "Medium Truck": "मध्यम ट्रक",
+    };
+    return hiMap[vehicleType] ?? vehicleType;
+  }
+  const map: Record<string, string> = {
+    "Mini Truck (Tata Ace)": "ମିନି ଟ୍ରକ୍ (Tata Ace)",
+    "Pickup Van": "ପିକଅପ୍ ଭ୍ୟାନ୍",
+    "3-Wheeler Cargo Auto": "୩-ଚକିଆ କାର୍ଗୋ ଅଟୋ",
+    "Medium Truck": "ମଧ୍ୟମ ଟ୍ରକ୍",
+  };
+  return map[vehicleType] ?? vehicleType;
+}
+
+export function translateStatus(status: string, lang: Lang): string {
+  if (lang === "en") return status.replace("_", " ");
+  if (lang === "hi") {
+    const hiMap: Record<string, string> = {
+      pending_admin: "प्रतीक्षारत",
+      pending: "प्रतीक्षारत",
+      assigned: "नियुक्त",
+      in_transit: "रास्ते में है",
+      delivered: "पहुँच गया",
+      available: "उपलब्ध",
+      MOQ_UNLOCKED: "MOQ पूर्ण",
+      NEAR_MOQ: "MOQ के करीब",
+      COLLECTING: "संग्रह जारी",
+    };
+    return hiMap[status] ?? status.replace("_", " ");
+  }
+  const map: Record<string, string> = {
+    pending_admin: "ଅପେକ୍ଷାରତ",
+    pending: "ଅପେକ୍ଷାରତ",
+    assigned: "ନିଯୁକ୍ତ",
+    in_transit: "ରାସ୍ତାରେ ଅଛି",
+    delivered: "ପହଞ୍ଚିଗଲା",
+    available: "ଉପଲବ୍ଧ",
+    MOQ_UNLOCKED: "MOQ ପୂରଣ",
+    NEAR_MOQ: "MOQ ନିକଟତର",
+    COLLECTING: "ସଂଗ୍ରହ ଚାଲିଛି",
+  };
+  return map[status] ?? status.replace("_", " ");
+}
+
+export function translateUnit(unit: string, lang: Lang): string {
+  if (lang === "en") return unit;
+  if (lang === "hi") {
+    const hiMap: Record<string, string> = {
+      kg: "किलो",
+      L: "लीटर",
+      pcs: "पीस",
+      units: "यूनिट",
+    };
+    return hiMap[unit] ?? unit;
+  }
+  const map: Record<string, string> = {
+    kg: "କିଲୋ",
+    L: "ଲିଟର",
+    pcs: "ପିସ୍",
+    units: "ୟୁନିଟ୍",
+  };
+  return map[unit] ?? unit;
+}

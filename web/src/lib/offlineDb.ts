@@ -20,16 +20,21 @@ async function getDb(): Promise<IDBPDatabase> {
 }
 
 export async function enqueueOfflinePlan(
-  plan: PendingOfflinePlan
+  plan: PendingOfflinePlan,
+  userScopeId = "guest"
 ): Promise<void> {
   const db = await getDb();
-  await db.put(STORE_PENDING_PLANS, plan);
+  await db.put(STORE_PENDING_PLANS, { ...plan, user_scope: userScopeId });
 }
 
-export async function getPendingOfflinePlans(): Promise<PendingOfflinePlan[]> {
+export async function getPendingOfflinePlans(
+  userScopeId = "guest"
+): Promise<PendingOfflinePlan[]> {
   const db = await getDb();
   const items = (await db.getAll(STORE_PENDING_PLANS)) as PendingOfflinePlan[];
-  return items.sort((a, b) => a.created_at.localeCompare(b.created_at));
+  return items
+    .filter((item) => (item.user_scope ?? "judge_demo") === userScopeId)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
 }
 
 export async function removePendingOfflinePlans(
