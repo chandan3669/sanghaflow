@@ -15,6 +15,23 @@
 
 ---
 
+## 📱 Download Android APK (Scan QR)
+
+Install **SanghaFlow** directly on any Android phone (Android 8.0+, offline-first IndexedDB + native Odia/Hindi/English voice):
+
+<div align="center">
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk" alt="Scan to Download SanghaFlow Android APK" width="180" />
+  <br /><br />
+  <a href="https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk">
+    <img src="https://img.shields.io/badge/Download-SanghaFlow.apk_(Latest_Release)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download SanghaFlow.apk" />
+  </a>
+</div>
+
+> **Quick Install:** Scan with phone camera → Tap **Download** → Allow **Install from Unknown Sources**.
+> Direct URL: [`https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk`](https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk)
+
+---
+
 ## The Grassroots Problem & Our Solution
 
 Rural Women Self-Help Groups (SHGs) under Odisha's **Mission Shakti** and Cluster Level Federations (CLFs) produce high-demand food and craft goods—mango pickle, ragi laddu, millet cookies, badi, turmeric powder, and urad papad—yet lose **18–30% of their net profit** to four structural bottlenecks:

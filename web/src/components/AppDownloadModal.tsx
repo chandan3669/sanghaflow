@@ -28,6 +28,20 @@ export function AppDownloadModal({
 
   const t = UI_TEXT[lang];
 
+  const installSteps =
+    lang === "hi"
+      ? "फ़ोन कैमरे से स्कैन करें → डाउनलोड दबाएँ → Unknown Sources से इंस्टॉल की अनुमति दें"
+      : lang === "or"
+        ? "ଫୋନ୍ କ୍ୟାମେରାରେ ସ୍କାନ୍ କରନ୍ତୁ → ଡାଉନଲୋଡ୍ ଦବାନ୍ତୁ → Unknown Sources ଅନୁମତି ଦିଅନ୍ତୁ"
+        : "Scan with phone camera → Tap Download → Allow Install from Unknown Sources";
+
+  const directBtnLabel =
+    lang === "hi"
+      ? "सीधे APK डाउनलोड करें (v1.0 • ~4.4 MB)"
+      : lang === "or"
+        ? "ସିଧାସଳଖ APK ଡାଉନଲୋଡ୍ (v1.0 • ~4.4 MB)"
+        : "Download APK Directly (v1.0 • ~4.4 MB)";
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4 backdrop-blur-xs"
@@ -72,8 +86,11 @@ export function AppDownloadModal({
             fgColor="#1C1917"
             level="M"
           />
-          <p className="mt-2.5 text-center text-xs font-bold text-stone-600">
+          <p className="mt-2.5 text-center text-xs font-bold text-stone-700">
             {t.apkScanHint}
+          </p>
+          <p className="mt-1.5 rounded-lg bg-[#FFFDEE] px-3 py-1.5 text-center text-[11px] font-semibold leading-relaxed text-stone-600 border border-[#EAE4D7]">
+            {installSteps}
           </p>
         </div>
 
@@ -83,10 +100,10 @@ export function AppDownloadModal({
             href={APK_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-800 px-5 text-base font-extrabold text-white shadow-md transition hover:bg-emerald-900 active:scale-[0.99]"
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-800 px-5 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-900 active:scale-[0.99]"
           >
             <Download className="h-5 w-5" />
-            <span>{t.apkDownloadBtn}</span>
+            <span>{directBtnLabel}</span>
           </a>
 
           <div className="grid grid-cols-2 gap-2.5">

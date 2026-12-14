@@ -31,7 +31,8 @@ function getReducedMotionServerSnapshot() {
 
 type LegalModalType = "privacy" | "terms" | null;
 
-const APK_RELEASES_URL = "https://github.com/chandan3669/sanghaflow/releases";
+const APK_RELEASES_URL =
+  "https://github.com/chandan3669/sanghaflow/releases/latest/download/SanghaFlow.apk";
 
 const COPY = {
   en: {
@@ -397,10 +398,11 @@ export default function LandingPage() {
     const syncOverlay = (progress: number) => {
       const overlay = heroOverlayRef.current;
       if (!overlay) return;
-      // Fade out gradually across 35% of the hero track so the text dissolves step-by-step as the hands enter
-      const fadeProgress = Math.min(1, Math.max(0, progress / 0.35));
-      const opacity = Math.max(0, 1 - fadeProgress);
-      const liftY = prefersReducedMotion ? 0 : -56 * fadeProgress;
+      // Fade out smoothly across the first 38% of the hero track as the hands enter
+      const fadeProgress = Math.min(1, Math.max(0, progress / 0.38));
+      const easedFade = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
+      const opacity = Math.max(0, 1 - easedFade);
+      const liftY = prefersReducedMotion ? 0 : -48 * easedFade;
       overlay.style.opacity = opacity.toFixed(3);
       overlay.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0)`;
       overlay.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
@@ -408,16 +410,17 @@ export default function LandingPage() {
 
     const tick = () => {
       const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.0005) {
-        currentProgress += diff * 0.14;
+      if (Math.abs(diff) > 0.0004) {
+        currentProgress += diff * 0.1;
         syncOverlay(currentProgress);
         if (
+          !video.seeking &&
           video.readyState >= 2 &&
           Number.isFinite(video.duration) &&
           video.duration > 0
         ) {
           const nextTime = currentProgress * video.duration;
-          if (Math.abs(video.currentTime - nextTime) > 0.015) {
+          if (Math.abs(video.currentTime - nextTime) > 0.008) {
             video.currentTime = nextTime;
           }
         }
@@ -605,17 +608,23 @@ export default function LandingPage() {
                   playsInline
                   preload="auto"
                   aria-label="Rural artisan hand with sewing needle and thread connecting with an AI robotic hand"
-                  className="relative z-10 block h-[46vh] w-full object-cover object-center mix-blend-multiply sm:h-[54vh]"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+                  }}
+                  className="relative z-10 block h-[48vh] w-full object-cover object-center brightness-[1.04] contrast-[1.02] mix-blend-multiply will-change-transform [transform:translateZ(0)] sm:h-[58vh]"
                 />
 
                 {/* Soft top/bottom parchment feathering */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-20 h-8 bg-gradient-to-b from-[#fffdee] to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-20 h-16 bg-gradient-to-b from-[#fffdee] via-[#fffdee]/60 to-transparent"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#fffdee] to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#fffdee] via-[#fffdee]/60 to-transparent"
                 />
               </div>
 
@@ -841,6 +850,11 @@ export default function LandingPage() {
                   {t.qrTitle}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-[#444b4d]">{t.qrSub}</p>
+                <p className="mt-2 rounded-[6px] bg-[#fffdee] px-2.5 py-1.5 text-[11px] font-medium leading-relaxed text-[#444b4d] border border-[#e8e4d8]">
+                  {lang === "or"
+                    ? "ଫୋନ୍ କ୍ୟାମେରାରେ ସ୍କାନ୍ → ଡାଉନଲୋଡ୍ → Unknown Sources ଅନୁମତି ଦିଅନ୍ତୁ"
+                    : "Scan with phone camera → Tap Download → Allow Install from Unknown Sources"}
+                </p>
               </div>
             </div>
           </div>
