@@ -1,6 +1,12 @@
 "use client";
 
+import { Capacitor } from "@capacitor/core";
 import { Mic, MicOff, Send, Sparkles, Volume2, X } from "lucide-react";
+
+async function getNativeSpeechRecognition() {
+  const mod = await import("@capacitor-community/speech-recognition");
+  return mod.SpeechRecognition;
+}
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useAuth } from "@/lib/auth";
@@ -224,6 +230,11 @@ export function LiveVoiceAssistant() {
   }, [messages, isThinking]);
 
   const stopListening = useCallback(() => {
+    if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+      void getNativeSpeechRecognition()
+        .then((sr) => sr.stop())
+        .catch(() => undefined);
+    }
     if (recognitionRef.current) {
       try {
         recognitionRef.current.abort();
@@ -321,16 +332,105 @@ export function LiveVoiceAssistant() {
     });
   }, []);
 
+  const startNativeListening = useCallback(
+    async (activeLang: Lang) => {
+      stopSpeaking();
+      stopListening();
+      setMicStatusNote(null);
+
+      try {
+        const nativeSr = await getNativeSpeechRecognition();
+        const perm = await nativeSr.checkPermissions();
+        if (perm.speechRecognition !== "granted") {
+          const req = await nativeSr.requestPermissions();
+          if (req.speechRecognition !== "granted") {
+            setMicStatusNote(
+              activeLang === "hi"
+                ? "माइक की अनुमति बंद है — नीचे टाइप करें या कोई सवाल चुनें।"
+                : activeLang === "en"
+                  ? "Mic permission denied — type below or tap a quick question."
+                  : "ମାଇକ୍ ଅନୁମତି ବନ୍ଦ ଅଛି — ତଳେ ଟାଇପ୍ କରନ୍ତୁ କିମ୍ବା ପ୍ରଶ୍ନ ବାଛନ୍ତୁ।"
+            );
+            return;
+          }
+        }
+
+        const primaryLang = getSttCode(activeLang);
+        const promptText =
+          activeLang === "hi"
+            ? "दीदी, बोलिए..."
+            : activeLang === "or"
+              ? "ଦିଦି, କୁହନ୍ତୁ..."
+              : "Speak now...";
+
+        setIsListening(true);
+        let result: { matches?: string[] } | null = null;
+        try {
+          result = await nativeSr.start({
+            language: primaryLang,
+            maxResults: 1,
+            prompt: promptText,
+            partialResults: false,
+            popup: false,
+          });
+        } catch {
+          // If or-IN is unavailable on OEM Android, retry seamlessly with hi-IN
+          if (primaryLang === "or-IN") {
+            result = await nativeSr.start({
+              language: "hi-IN",
+              maxResults: 1,
+              prompt: promptText,
+              partialResults: false,
+              popup: false,
+            });
+          } else {
+            throw new Error("native-stt-failed");
+          }
+        }
+
+        setIsListening(false);
+        const spoken = result?.matches?.[0]?.trim();
+        if (spoken) {
+          void handleUserQuery(spoken);
+        } else {
+          setMicStatusNote(
+            activeLang === "hi"
+              ? "कुछ सुनाई नहीं दिया — नीचे टाइप करें या फिर से बोलें।"
+              : activeLang === "en"
+                ? "No speech heard — type below or tap a quick question."
+                : "କିଛି ଶୁଣାଗଲା ନାହିଁ — ତଳେ ଟାଇପ୍ କରନ୍ତୁ କିମ୍ବା ପୁଣି କୁହନ୍ତୁ।"
+          );
+        }
+      } catch {
+        setIsListening(false);
+        setMicStatusNote(
+          activeLang === "hi"
+            ? "वॉइस इनपुट उपलब्ध नहीं है — नीचे टाइप करें या सवाल चुनें।"
+            : activeLang === "en"
+              ? "Voice input unavailable — type below or tap a quick question."
+              : "ଭଏସ୍ ମାଇକ୍ ଉପଲବ୍ଧ ନାହିଁ — ତଳେ ଟାଇପ୍ କରନ୍ତୁ କିମ୍ବା ପ୍ରଶ୍ନ ବାଛନ୍ତୁ।"
+        );
+      }
+    },
+    [stopListening, handleUserQuery]
+  );
+
   const startListening = useCallback(() => {
     const activeLang = voiceLangRef.current;
+
+    if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+      void startNativeListening(activeLang);
+      return;
+    }
+
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
       setMicStatusNote(
         activeLang === "hi"
-          ? "इस ब्राउज़र में वॉइस माइक समर्थित नहीं है — नीचे टाइप करके पूछें।"
+          ? "इस ब्राउज़र में वॉइस माइक समर्थित नहीं है — नीचे टाइप करें या सवाल चुनें।"
           : activeLang === "en"
-            ? "Voice mic is not supported in this browser — please type below."
-            : "ଏହି ବ୍ରାଉଜର୍ ରେ ଭଏସ୍ ମାଇକ୍ ସମର୍ଥିତ ନୁହେଁ — ତଳେ ଟାଇପ୍ କରି ପଚାରନ୍ତୁ।"
+            ? "Voice mic is not supported here — type below or tap a quick question."
+            : "ଏହି ବ୍ରାଉଜର୍ ରେ ଭଏସ୍ ମାଇକ୍ ସମର୍ଥିତ ନୁହେଁ — ତଳେ ଟାଇପ୍ କରନ୍ତୁ କିମ୍ବା ପ୍ରଶ୍ନ ବାଛନ୍ତୁ।"
       );
       return;
     }
@@ -414,18 +514,33 @@ export function LiveVoiceAssistant() {
             : "ମାଇକ୍ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ — ତଳେ ଟାଇପ୍ କରି ପଚାରନ୍ତୁ।"
       );
     }
-  }, [stopListening, handleUserQuery]);
+  }, [stopListening, handleUserQuery, startNativeListening]);
 
   useEffect(() => {
     startListeningRef.current = startListening;
   }, [startListening]);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsOpen(false);
     stopListening();
     stopSpeaking();
     setIsSpeakingReply(false);
-  };
+  }, [stopListening]);
+
+  // Close drawer cleanly on Android/browser back button when open
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined") return;
+    window.history.pushState({ mausiVoiceOpen: true }, "");
+    const onPopState = () => {
+      if (isOpenRef.current) {
+        handleClose();
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [isOpen, handleClose]);
 
   const handleSwitchVoiceLang = (next: Lang) => {
     stopListening();
@@ -501,7 +616,7 @@ export function LiveVoiceAssistant() {
           role="dialog"
           aria-modal="true"
           aria-label="SanghaFlow Offline-First Trilingual Voice Assistant"
-          className="fixed inset-x-3 bottom-20 z-50 mx-auto flex h-[min(620px,82vh)] max-w-md flex-col overflow-hidden rounded-2xl border border-[#dcd5c0] bg-[#FFFDEE] shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:w-[410px]"
+          className="fixed inset-x-3 bottom-20 z-50 mx-auto flex h-[min(620px,82vh)] max-w-md flex-col overflow-hidden rounded-2xl border border-[#dcd5c0] bg-[#FFFDEE] pb-[env(safe-area-inset-bottom)] shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:w-[410px]"
         >
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between gap-3 overflow-hidden bg-[#011039] px-4 py-3.5 text-white">

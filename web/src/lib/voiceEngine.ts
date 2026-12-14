@@ -1,6 +1,12 @@
 "use client";
 
+import { Capacitor } from "@capacitor/core";
 import type { Lang } from "./i18n";
+
+async function getNativeTTS() {
+  const mod = await import("@capacitor-community/text-to-speech");
+  return mod.TextToSpeech;
+}
 
 export type VoiceLang = Lang;
 
@@ -42,14 +48,16 @@ export function getVoiceContext(): VoiceContextSnapshot {
 }
 
 // ---------------------------------------------------------------------------
-// Web Speech API TTS Engine (Odia or-IN, Hindi hi-IN, English en-IN)
+// Hybrid Native Android (Capacitor TTS) + Web Speech API TTS Engine
 // ---------------------------------------------------------------------------
 
 type SpeechListener = (activeId: string | null) => void;
 
 const speechListeners = new Set<SpeechListener>();
 let activeSpeechId: string | null = null;
-let activeUtterance: SpeechSynthesisUtterance | null = null;
+const activeUtterances = new Set<SpeechSynthesisUtterance>();
+let speechGeneration = 0;
+let cachedNativeOdiaSupported: boolean | null = null;
 
 function notifySpeechListeners() {
   for (const listener of speechListeners) {
@@ -69,6 +77,9 @@ export function getActiveSpeechId(): string | null {
 }
 
 export function isSpeechSupported(): boolean {
+  if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+    return true;
+  }
   return (
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
@@ -151,19 +162,52 @@ function selectVoiceForLang(
   return { voice: voices[0], langCode: voices[0].lang || "or-IN" };
 }
 
-export function stopSpeaking(): void {
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // Ignore cancel errors on some Android WebViews
+function splitIntoSpeechChunks(text: string, maxLen = 180): string[] {
+  const parts = text
+    .split(/(?<=[।.?!])\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return [text];
+
+  const chunks: string[] = [];
+  let current = "";
+  for (const part of parts) {
+    if ((current + " " + part).trim().length <= maxLen) {
+      current = (current + " " + part).trim();
+    } else {
+      if (current) chunks.push(current);
+      current = part;
     }
   }
-  activeUtterance = null;
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+export function stopVoice(): void {
+  speechGeneration += 1;
+  if (typeof window !== "undefined") {
+    if (Capacitor.isNativePlatform()) {
+      void getNativeTTS()
+        .then((tts) => tts.stop())
+        .catch(() => undefined);
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore cancel errors on some Android WebViews
+      }
+    }
+  }
+  activeUtterances.clear();
   if (activeSpeechId !== null) {
     activeSpeechId = null;
     notifySpeechListeners();
   }
+}
+
+export function stopSpeaking(): void {
+  stopVoice();
 }
 
 export interface SpeakVoiceOptions {
@@ -173,6 +217,66 @@ export interface SpeakVoiceOptions {
   onStart?: () => void;
   onEnd?: () => void;
   onError?: () => void;
+}
+
+async function resolveNativeTtsLang(targetLang: Lang): Promise<string> {
+  if (targetLang === "hi") return "hi-IN";
+  if (targetLang === "en") return "en-IN";
+
+  if (cachedNativeOdiaSupported === null) {
+    try {
+      const tts = await getNativeTTS();
+      const { languages } = await tts.getSupportedLanguages();
+      cachedNativeOdiaSupported = languages.some((code) =>
+        code.toLowerCase().startsWith("or")
+      );
+    } catch {
+      cachedNativeOdiaSupported = false;
+    }
+  }
+  return cachedNativeOdiaSupported ? "or-IN" : "hi-IN";
+}
+
+async function speakNativeAndroid(
+  cleanText: string,
+  lang: Lang,
+  speechId: string,
+  gen: number,
+  options: SpeakVoiceOptions
+): Promise<void> {
+  try {
+    const tts = await getNativeTTS();
+    await tts.stop().catch(() => undefined);
+    if (gen !== speechGeneration) return;
+
+    const nativeLang = await resolveNativeTtsLang(lang);
+    if (gen !== speechGeneration) return;
+
+    activeSpeechId = speechId;
+    notifySpeechListeners();
+    options.onStart?.();
+
+    await tts.speak({
+      text: cleanText,
+      lang: nativeLang,
+      rate: options.rate ?? 0.95,
+      pitch: options.pitch ?? 1.0,
+      volume: 1.0,
+      category: "ambient",
+    });
+
+    if (gen === speechGeneration) {
+      activeSpeechId = null;
+      notifySpeechListeners();
+      options.onEnd?.();
+    }
+  } catch {
+    if (gen === speechGeneration) {
+      activeSpeechId = null;
+      notifySpeechListeners();
+      options.onError?.();
+    }
+  }
 }
 
 export function speakVoice(
@@ -187,50 +291,70 @@ export function speakVoice(
   }
 
   const speechId = options.id ?? `speech-${Date.now()}`;
-  stopSpeaking();
+  stopVoice();
+  const gen = speechGeneration;
+
+  if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+    void speakNativeAndroid(cleanText, lang, speechId, gen, options);
+    return;
+  }
 
   const defaultRate = lang === "hi" ? 0.94 : lang === "en" ? 0.95 : 0.92;
   const defaultPitch = lang === "hi" ? 1.02 : lang === "en" ? 1.0 : 1.05;
+  const chunks = splitIntoSpeechChunks(cleanText);
 
   const startWithVoices = (voices: SpeechSynthesisVoice[]) => {
-    try {
-      const { voice, langCode } = selectVoiceForLang(voices, lang);
-      const utterance = new SpeechSynthesisUtterance(cleanText);
-      if (voice) utterance.voice = voice;
-      utterance.lang = langCode;
-      utterance.rate = options.rate ?? defaultRate;
-      utterance.pitch = options.pitch ?? defaultPitch;
+    if (gen !== speechGeneration) return;
+    const { voice, langCode } = selectVoiceForLang(voices, lang);
 
-      activeUtterance = utterance;
-      activeSpeechId = speechId;
-      notifySpeechListeners();
-      options.onStart?.();
+    activeSpeechId = speechId;
+    notifySpeechListeners();
+    options.onStart?.();
 
-      utterance.onend = () => {
-        if (activeUtterance === utterance) {
-          activeUtterance = null;
-          activeSpeechId = null;
-          notifySpeechListeners();
-        }
+    const speakChunkAt = (idx: number) => {
+      if (gen !== speechGeneration) return;
+      if (idx >= chunks.length) {
+        activeUtterances.clear();
+        activeSpeechId = null;
+        notifySpeechListeners();
         options.onEnd?.();
-      };
+        return;
+      }
 
-      utterance.onerror = () => {
-        if (activeUtterance === utterance) {
-          activeUtterance = null;
+      try {
+        const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+        if (voice) utterance.voice = voice;
+        utterance.lang = langCode;
+        utterance.rate = options.rate ?? defaultRate;
+        utterance.pitch = options.pitch ?? defaultPitch;
+
+        activeUtterances.add(utterance);
+
+        utterance.onend = () => {
+          activeUtterances.delete(utterance);
+          if (gen !== speechGeneration) return;
+          speakChunkAt(idx + 1);
+        };
+
+        utterance.onerror = () => {
+          activeUtterances.delete(utterance);
+          if (gen !== speechGeneration) return;
+          activeUtterances.clear();
           activeSpeechId = null;
           notifySpeechListeners();
-        }
-        options.onError?.();
-      };
+          options.onError?.();
+        };
 
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      activeUtterance = null;
-      activeSpeechId = null;
-      notifySpeechListeners();
-      options.onError?.();
-    }
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        activeUtterances.clear();
+        activeSpeechId = null;
+        notifySpeechListeners();
+        options.onError?.();
+      }
+    };
+
+    speakChunkAt(0);
   };
 
   const initialVoices = window.speechSynthesis.getVoices();

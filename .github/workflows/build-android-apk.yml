@@ -48,6 +48,7 @@ jobs:
         working-directory: web
         run: |
           if [ ! -d android ]; then npx cap add android; fi
+          node scripts/patch-android.mjs
           npx cap sync android
 
       - name: Build Debug APK

@@ -47,7 +47,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Primary Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e7e2d0] bg-[#FFFDEE]/95 backdrop-blur-sm shadow-[0_-8px_24px_-12px_rgba(28,29,31,0.12)]"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e7e2d0] bg-[#FFFDEE]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm shadow-[0_-8px_24px_-12px_rgba(28,29,31,0.12)]"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-5 gap-1 px-1.5 py-2">
         {items.map((item) => {

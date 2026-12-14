@@ -56,7 +56,7 @@ export function TopBar({
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e7e2d0] bg-[#FFFDEE]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-[#e7e2d0] bg-[#FFFDEE]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
       <div className="flex w-full flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
         {/* Left: Brand Emblem */}
         <Link
